@@ -4,15 +4,15 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.Composable
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.filkom.mycv2.screen.DaftarScreen
-import com.filkom.mycv2.screen.DetailScreen
-import com.filkom.mycv2.screen.LoginScreen
+import com.filkom.mycv2.screen.*
 import com.filkom.mycv2.ui.theme.MyCV2Theme
+import com.filkom.mycv2.viewmodel.UserViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -26,25 +26,21 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun MyCV2App() {
     val navController = rememberNavController()
+    val viewModel: UserViewModel = viewModel()
 
     MyCV2Theme {
-        NavHost(
-            navController = navController,
-            startDestination = "login"
-        ) {
-            // Halaman login
+        NavHost(navController = navController, startDestination = "login") {
+
             composable("login") {
-                LoginScreen(navController)
+                LoginScreen(navController, viewModel)
             }
 
-            // Halaman daftar
             composable("daftar") {
-                DaftarScreen(navController)
+                DaftarScreen(navController, viewModel)
             }
 
-            // Halaman detail dengan ARGUMEN
             composable(
-                route = "detail/{nim}/{nama}/{email}/{alamat}",
+                "detail/{nim}/{nama}/{email}/{alamat}",
                 arguments = listOf(
                     navArgument("nim") { type = NavType.StringType },
                     navArgument("nama") { type = NavType.StringType },
@@ -56,7 +52,6 @@ fun MyCV2App() {
                 val nama = backStackEntry.arguments?.getString("nama") ?: ""
                 val email = backStackEntry.arguments?.getString("email") ?: ""
                 val alamat = backStackEntry.arguments?.getString("alamat") ?: ""
-
                 DetailScreen(navController, nim, nama, email, alamat)
             }
         }

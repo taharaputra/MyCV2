@@ -23,25 +23,15 @@ fun DetailScreen(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.Start
     ) {
-        Text(
-            text = "Halaman Detail",
-            style = MaterialTheme.typography.titleLarge
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Text(text = "NIM: $nim")
-        Text(text = "Nama: $nama")
-        Text(text = "Email: $email")
-        Text(text = "Alamat: $alamat")
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        Button(
-            onClick = { navController.navigate("daftar") },
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Daftar")
+        Text("Halaman Detail", style = MaterialTheme.typography.titleLarge)
+        Spacer(Modifier.height(16.dp))
+        Text("NIM: $nim")
+        Text("Nama: $nama")
+        Text("Email: $email")
+        Text("Alamat: $alamat")
+        Spacer(Modifier.height(24.dp))
+        Button(onClick = { navController.navigate("login") }, modifier = Modifier.fillMaxWidth()) {
+            Text("Logout")
         }
     }
 }
